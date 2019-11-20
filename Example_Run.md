@@ -4,7 +4,7 @@ In this example we are going to attempt to design RPA primer sets to detect the 
 
 Estimated time to complete = **5 minutes**
 
-## Walk Through.
+# Walk Through.
 
 **1)** Navigate into the PrimedRPA-master directory.
 
