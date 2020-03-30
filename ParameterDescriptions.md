@@ -24,11 +24,11 @@ PrimedRPA --RunID Run_1 --PriorAlign Run_0_Alignment_Summary.csv --PrimerLength 
 | Parameter | Description | Default |
 ------------ | ------------- | -----------
 RunID | The associated Run ID given to any analysis. This will be used to name the output files generated.   | N/A
-PriorAlign | Options:<br/> <br/> NO - Dont use previously generated alignment file. <br/><br/>  \<File Path\> - Path to a previously generated alignment file. <br/><br/> (Explained in more detail below)| NO
-PriorBindingSite | Options:<br/> <br/> NO - Dont use previously generated alignment file. <br/><br/>  \<File Path\> - Path to a previously generated bindig sites file. <br/><br/> (Explained in more detail below) | NO
+PriorAlign | Options:<br/> <br/> NO - Don't use a previously generated alignment file. <br/><br/>  \<File Path\> - Path to a previously generated alignment file. <br/><br/> (Explained in more detail below)| NO
+PriorBindingSite | Options:<br/> <br/> NO - Dont use a previously generated binding sites file. <br/><br/>  \<File Path\> - Path to a previously generated bindig sites file. <br/><br/> (Explained in more detail below) | NO
 InputFile | The path to the target fasta file  | N/A
 InputFileType | The contents of the input fasta file type can be classified as: <br/><br/>SS - A single sequence<br/> MS - Multiple sequences (unaligned)<br/>MAS - Multiple aligned sequences| SS
-IdentityThreshold | The binding-site specific identity threshold. (Explained in more detail below) | 99
+IdentityThreshold | The binding site specific identity threshold. (Explained in more detail below) | 99
 PrimerLength | The desired primer length / range e.g 30 or 28-32 | 30
 ProbeRequired | The options are as follows:<br/><br/> NO - No probe required<br/>EXO - Exo probe required<br/>NFO - Nfo probe required<br/><br/> | NO
 ProbeLength | The desired probe length / range e.g 50 or 45-55| 50
@@ -39,7 +39,7 @@ MaxGC | Maximum GC Content % | 70
 DimerisationThresh | The number of sites in an oligo which could cause dimerisation, relative to the sequence length, expressed as a percentage. (Explained in more detail below) | 40
 BackgroundCheck | Options:<br/><br/> NO - No background binding check required. <br/><br/> \<File Path\> - Path to a single fasta file containing all the background sequences which all potential binding sites will be checked against. <br/><br/> | NO
 CrossReactivityThresh | The percentage threshold between a given binding site in the target and a similar binding site in potential background sequences provided. (Explained in more detail below) | 65
-MaxSets | The max number of Primer-Probe sets to be exported. | 100
+MaxSets | The max number of primer-probe sets to be exported. | 100
 Threads | The number of threads available to parallelise the primer/probe search process over. | 1
 
 
@@ -51,10 +51,9 @@ This option can be used if you are planning to rerun analysis on the same target
 
 ##### PriorBindingSite
 
-This option can be used if you want to rerun the analysis for a given target but improving parameter stringency. For example, reducing the DimerisationThresh parameter from 40 to 15.
+This option can be used if you want to re-run the analysis for a given target whilst improving parameter stringency. For example, reducing the DimerisationThresh parameter from 40 to 15.
 
- However, it is necessary
-to regenerate the binding sites file under the following conditions:
+However, it is necessary to regenerate the binding sites file under the following conditions:
 
 * If the ProbeRequired parameter is altered.
 * If the BackgroundCheck parameter is altered.
@@ -80,7 +79,7 @@ As explained in [Output File Descriptions](https://github.com/MatthewHiggins2017
 1 | 11 | G |
 1 | 12 | G |
 
- An oligo whose binding site covers index positions 0-12, will have an Identity Score of 0.962. Therefore, under the default IdentityThreshold parameter this oligo binding site will be excluded (0.962x100 < 99).
+ An oligo whose binding site covers index positions 0-12, will have an Identity Score of 0.962. Therefore, under the default IdentityThreshold parameter, this oligo binding site will be excluded (0.962x100 < 99).
 
 ##### Cross Reactivity
 
@@ -110,7 +109,7 @@ CGCCAGAATTCAAAACCTTTATAAAGAATAAC
 
 This oligo is complementary at 14 sites out of 32. Therefore, it would be given a dimerisation score of (14/32)\*100 = 43.75. This is above the default threshold of 40 and so this oligo would be excluded
 
-**Stage Two** - To assess if there is the potential for primer/probes within any given set to dimerise.The example below, shows the dimerisation potential between a forward primer and probe. As shown, there are 11 sites which are complementary. Also, as both sequences are different lengths we take the length of the shortest sequence. Therefore, the dimerisation score is (11/32)\*100=34.34% which falls below the default threshold.
+**Stage Two** - To assess if there is the potential for primer/probes within any given set to dimerise.The example below, shows the dimerisation potential between a forward primer and probe. As shown, there are 11 sites which are complementary. Also, as both sequences are different lengths, we take the length of the shortest sequence. Therefore, the dimerisation score is (11/32)\*100=34.34% which falls below the default threshold.
 
 
 ```
