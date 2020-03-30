@@ -1,9 +1,9 @@
-PrimedRPA Walk Through
+PrimedRPA Walkthrough
 ======================
 
 **Estimated Time**: 10 minutes
 
-The following walk-through examples are designed to demonstrate the flexibility of the PrimedRPA software. In this example we shall attempt to identify primers to target the *Human papillomavirus* (HPV).
+The following walkthrough examples are designed to demonstrate the flexibility of the PrimedRPA software. In this example we shall attempt to identify primers to target the *Human papillomavirus* (HPV).
 
 ## Example One
 
